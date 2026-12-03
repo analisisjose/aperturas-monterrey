@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aperturas Monterrey</title>
+<meta name="theme-color" content="#1F1B18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F1B18'/%3E%3Crect x='6' y='9' width='14' height='4' rx='2' fill='%23C2410C'/%3E%3Crect x='11' y='15' width='15' height='4' rx='2' fill='%23F0B23A'/%3E%3Crect x='6' y='21' width='10' height='4' rx='2' fill='%23F5EFE3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: dark brand band, then store tabs → status strip → Gantt → "now" list → budget → area cards. Area / team views swap the main column. */
+:root{
+  --bg:#F5EFE3; --surface:#FFFBF3; --ink:#1F1B18; --muted:#6B6259; --line:#E3D9C8; --soft:#EDE4D4;
+  --accent:#C2410C; --amber:#F0B23A; --band:#1F1B18; --band-ink:#F5EFE3; --band-muted:#B8AE9F;
+  --late:#B42318; --ok:#2E7D4F; --today:#1F1B18;
+  --a-contabilidad:#2F6FB0; --a-expansion:#C2410C; --a-finanzas:#2E8B57;
+  --a-gestoria:#0F7C74; --a-operaciones:#7A5AA6; --a-recursos-humanos:#B8336A; --a-mercadotecnia:#C98A12;
+  --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --lw:230px; --radius:10px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1A1714; --surface:#24201C; --ink:#F3ECE0; --muted:#A89E91; --line:#3A342D; --soft:#2E2924;
+  --accent:#E8692E; --amber:#F0B23A; --band:#100E0C; --band-ink:#F3ECE0; --band-muted:#A89E91;
+  --late:#F97066; --ok:#5CC08A; --today:#F3ECE0;
+  --a-contabilidad:#5B9BE0; --a-expansion:#E8692E; --a-finanzas:#4CB27C;
+  --a-gestoria:#34B5A8; --a-operaciones:#A486D0; --a-recursos-humanos:#E0628F; --a-mercadotecnia:#E7A93A;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1A1714; --surface:#24201C; --ink:#F3ECE0; --muted:#A89E91; --line:#3A342D; --soft:#2E2924;
+  --accent:#E8692E; --amber:#F0B23A; --band:#100E0C; --band-ink:#F3ECE0; --band-muted:#A89E91;
+  --late:#F97066; --ok:#5CC08A; --today:#F3ECE0;
+  --a-contabilidad:#5B9BE0; --a-expansion:#E8692E; --a-finanzas:#4CB27C;
+  --a-gestoria:#34B5A8; --a-operaciones:#A486D0; --a-recursos-humanos:#E0628F; --a-mercadotecnia:#E7A93A;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+
+/* band */
+.band{background:var(--band);color:var(--band-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.band .wrap{padding-block:24px 20px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:flex-end;justify-content:space-between}
+.band .eyebrow{color:var(--amber)}
+.band h1{font-size:clamp(26px,4vw,40px);font-weight:700;margin-top:6px}
+.band h1 a{text-decoration:none}
+.who{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.who-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:flex-end;font-size:13.5px}
+.who-row .me{color:var(--band-ink);font-weight:600}
+.who-row a,.who-row button{font:600 13px var(--f-body);color:var(--band-muted);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:none}
+.who-row a:hover,.who-row button:hover{color:var(--band-ink)}
+.role{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--amber)}
+.sync{font-size:13px;color:var(--band-muted);display:flex;align-items:center;gap:8px}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--band-muted);display:inline-block}
+.sync[data-s="ready"] i{background:#5CC08A}
+.sync[data-s="error"] i{background:#F97066}
+
+main{padding-block:24px 56px;display:flex;flex-direction:column;gap:28px}
+
+/* login */
+.auth{max-width:440px;margin:40px auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.auth h2{font-size:24px}
+.auth p{margin:0;color:var(--muted);font-size:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:9px;padding:3px}
+.seg button{font:600 14px var(--f-body);border:0;background:none;color:var(--muted);padding:8px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.auth .btn{width:100%}
+.auth .lnk{align-self:flex-start;padding-left:0}
+.setup code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:13px}
+
+/* store tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font:600 15px var(--f-body);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 18px;border-radius:999px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tab small{font-weight:500;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab[aria-selected="true"].pf{background:var(--amber);border-color:var(--amber);color:#1F1B18}
+.tab[aria-selected="true"] small{color:inherit;opacity:.8}
+
+/* status strip */
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.cell{background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cell .lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cell .big{font-family:var(--f-display);font-size:26px;font-weight:700;line-height:1.1}
+.cell .sub{font-size:13px;color:var(--muted)}
+.cell input[type=date]{font:500 15px var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
+.meter{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:4px}
+.meter b{display:block;height:100%;background:var(--accent);border-radius:4px}
+.meter.ok b{background:var(--ok)}
+.counts{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.pill{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.pill.active{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.pill.late{background:color-mix(in srgb,var(--late) 15%,transparent);color:var(--late)}
+.pill.done{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+
+/* section heads */
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+.sec-head h2{font-size:22px;font-weight:700}
+.sec-head .eyebrow{color:var(--accent);display:block;margin-bottom:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none;display:inline-block}
+
+/* gantt */
+.gcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.gscroll{overflow-x:auto}
+.gantt{position:relative;min-width:780px;padding-bottom:6px}
+.g-row,.g-head,.g-group{display:grid;grid-template-columns:var(--lw) 1fr;align-items:center}
+.g-head{height:44px;border-bottom:1px solid var(--line)}
+.g-head .g-track{position:relative;height:100%}
+.g-mlabel{position:absolute;top:12px;font-size:12px;font-weight:600;color:var(--muted);padding-left:6px;white-space:nowrap}
+.g-flag{position:absolute;bottom:2px;transform:translateX(-50%);font-size:11px;font-weight:600;padding:0 6px;border-radius:4px;white-space:nowrap;z-index:2}
+.g-flag.today{background:var(--today);color:var(--bg)}
+.g-flag.open{background:var(--accent);color:#fff}
+.g-flag.open.pf{background:var(--amber);color:#1F1B18}
+.g-group{height:34px;margin-top:6px}
+.g-group .g-label{font:600 13px var(--f-body);display:flex;gap:8px;align-items:center;padding-left:16px}
+.g-group .g-label a{text-decoration:none}
+.g-group .g-label a:hover{text-decoration:underline}
+.g-row{min-height:38px}
+.g-row:hover{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.g-row .g-label{padding:4px 12px 4px 34px;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.g-flat .g-row .g-label{padding-left:16px}
+.g-title{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-sub{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-row .g-track{position:relative;height:38px}
+.bar{position:absolute;top:9px;height:20px;border-radius:5px;background:var(--c);color:#fff;font-size:11px;font-weight:600;line-height:20px;padding:0 6px;overflow:hidden;white-space:nowrap;text-decoration:none;min-width:6px;z-index:1}
+.bar.st-pending{background:color-mix(in srgb,var(--c) 22%,var(--surface));color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--c)}
+.bar.st-done{opacity:.5}
+.bar.st-late{box-shadow:0 0 0 2px var(--late)}
+.bar:hover{filter:brightness(1.08)}
+.g-overlay{position:absolute;top:0;bottom:0;left:var(--lw);right:0;pointer-events:none}
+.g-line{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.g-line.wk{background:color-mix(in srgb,var(--line) 45%,transparent)}
+.g-line.today{width:2px;background:var(--today);opacity:.7;z-index:2}
+.g-line.open{width:2px;background:var(--accent);z-index:2}
+.g-line.open.pf{background:var(--amber)}
+.g-empty{padding:40px 24px;text-align:center;color:var(--muted);grid-column:1/-1}
+.g-empty strong{display:block;color:var(--ink);font-family:var(--f-display);font-size:18px;margin-bottom:4px}
+
+/* now list */
+.now{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.now-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);text-decoration:none}
+.now-item:first-child{border-top:0}
+.now-item:hover{background:var(--soft)}
+.now-item .t{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.now-item .m{font-size:12.5px;color:var(--muted)}
+.now-empty{padding:18px 16px;color:var(--muted)}
+
+/* area cards */
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.acard{display:flex;flex-direction:column;gap:10px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;transition:border-color .15s,transform .15s}
+.acard:hover{border-color:var(--c);transform:translateY(-1px)}
+.acard h3{font-size:18px;display:flex;align-items:center;gap:10px}
+.acard h3 .dot{width:14px;height:14px;border-radius:4px}
+.acard .go{font-size:13px;font-weight:600;color:var(--c);margin-top:auto}
+
+/* area view */
+.back{font-size:14px;font-weight:600;text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--ink)}
+.area-title{display:flex;align-items:center;gap:12px;font-size:clamp(26px,3.5vw,36px);margin-top:6px}
+.area-title .dot{width:18px;height:18px;border-radius:5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 13px var(--f-body);padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.area-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:12px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+.form h3{font-size:18px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{font:15px var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%}
+.field textarea{resize:vertical;min-height:60px}
+.check{display:flex;gap:8px;align-items:center;font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 14px var(--f-body);padding:9px 16px;border-radius:8px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.fmsg{font-size:13px;min-height:1.2em;color:var(--muted)}
+.fmsg.err{color:var(--late)}
+.list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:14px 16px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item.editing{background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.item .t{font-weight:600}
+.item .m{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:2px}
+.item .n{font-size:13.5px;margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.item .acts{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end}
+.item select{font:600 13px var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 6px}
+.lnk{font:600 13px var(--f-body);background:none;border:0;padding:5px 6px;color:var(--muted);cursor:pointer;border-radius:6px}
+.lnk:hover{color:var(--ink);background:var(--soft)}
+.lnk.danger{color:var(--late)}
+.store-tag{font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:4px;background:var(--soft)}
+.note{font-size:13.5px;color:var(--muted);background:var(--soft);border-radius:8px;padding:10px 12px;margin:0}
+
+/* budget */
+.bscroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.btable{width:100%;min-width:640px;border-collapse:collapse;font-size:14px}
+.btable th,.btable td{padding:10px 14px;text-align:right;border-top:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+.btable thead th{border-top:0;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.btable th:first-child,.btable td:first-child{text-align:left}
+.btable td:first-child a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:500}
+.btable td:first-child a:hover{text-decoration:underline}
+.btable .sel{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.btable tfoot td{font-weight:700;border-top:2px solid var(--ink)}
+.btable .zero{color:var(--muted)}
+.ejec{display:inline-flex;align-items:center;gap:8px}
+.ejec .meter{width:70px;margin:0}
+.money{font-variant-numeric:tabular-nums;font-weight:600}
+
+/* files */
+.fl-tools{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.fl-add{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:20px 16px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;color:var(--muted);font-size:14px;transition:border-color .15s,background .15s}
+.drop strong{color:var(--ink);font-family:var(--f-display);font-size:16px}
+.drop.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.linkf{border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:8px}
+.linkf .lbl{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.file{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.thumb{height:110px;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden;text-decoration:none}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.ftype{font:700 15px var(--f-display);letter-spacing:.06em;padding:8px 12px;border-radius:6px;background:var(--surface);color:var(--c,var(--muted));border:1.5px solid currentColor}
+.file .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.file .name{font-weight:600;font-size:14px;overflow-wrap:anywhere;text-decoration:none}
+.file .name:hover{text-decoration:underline}
+.file .meta{font-size:12px;color:var(--muted)}
+.file .desc{font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.file .fact{display:flex;gap:4px;align-items:center;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.fl-empty{grid-column:1/-1;padding:22px 16px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+
+/* team */
+.team-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.ttable{width:100%;min-width:560px;border-collapse:collapse;font-size:14px}
+.ttable th,.ttable td{padding:10px 14px;text-align:left;border-top:1px solid var(--line);vertical-align:middle}
+.ttable thead th{border-top:0;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.ttable select{font:600 13px var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 6px}
+.ttable .em{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+
+@media (max-width:1100px){ .strip{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:900px){
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip .cell:last-child{grid-column:1/-1}
+  .areas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .area-grid,.team-grid{grid-template-columns:minmax(0,1fr)}
+  .form{position:static}
+  .fl-add{grid-template-columns:minmax(0,1fr)}
+  .who{align-items:flex-start}
+  .who-row{justify-content:flex-start}
+}
+@media (max-width:520px){
+  :root{--lw:150px}
+  .gantt{min-width:620px}
+  .areas{grid-template-columns:minmax(0,1fr)}
+  .strip{grid-template-columns:minmax(0,1fr)}
+  .item{grid-template-columns:minmax(0,1fr)}
+  .item .acts{justify-content:flex-start}
+  .row2{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Fradex · Cuarto de Kilo Big Burgers</div>
+      <h1><a href="#inicio">Plan de apertura Monterrey</a></h1>
+    </div>
+    <div class="who">
+      <div class="who-row" id="who" hidden>
+        <span class="me" id="who-name"></span><span class="role" id="who-role"></span>
+        <a href="#equipo" id="who-team" hidden>Equipo</a>
+        <button type="button" id="logout">Cerrar sesión</button>
+      </div>
+      <div class="sync" id="sync" data-s="loading"><i></i><span>Conectando…</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- SETUP (missing config) -->
+<main class="wrap" id="v-setup" hidden>
+  <div class="auth setup">
+    <h2>Falta conectar la base de datos</h2>
+    <p>Abre el archivo <code>config.js</code> y pega la URL y la clave <em>anon</em> de tu proyecto de Supabase. Los pasos están en <code>LEEME.md</code>.</p>
+  </div>
+</main>
+
+<!-- LOGIN -->
+<main class="wrap" id="v-login" hidden>
+  <form class="auth" id="lg-form" novalidate>
+    <h2 id="lg-title">Entrar al tablero</h2>
+    <div class="seg" role="group" aria-label="Modo">
+      <button type="button" id="lg-m-in" aria-pressed="true">Iniciar sesión</button>
+      <button type="button" id="lg-m-up" aria-pressed="false">Crear cuenta</button>
+    </div>
+    <p id="lg-help">Usa el correo que el administrador dio de alta en el equipo.</p>
+    <div class="field" id="lg-nombre-f" hidden><label for="lg-nombre">Nombre</label><input id="lg-nombre" autocomplete="name" maxlength="80" placeholder="Nombre y apellido"></div>
+    <div class="field"><label for="lg-email">Correo</label><input id="lg-email" type="email" autocomplete="email" placeholder="nombre@fradex.mx"></div>
+    <div class="field" id="lg-pass-f"><label for="lg-pass">Contraseña</label><input id="lg-pass" type="password" autocomplete="current-password" minlength="8" placeholder="Mínimo 8 caracteres"></div>
+    <button class="btn" type="submit" id="lg-submit">Iniciar sesión</button>
+    <button class="lnk" type="button" id="lg-forgot">¿Olvidaste tu contraseña?</button>
+    <div class="fmsg" id="lg-msg" role="status"></div>
+  </form>
+</main>
+
+<!-- NEW PASSWORD (recovery link) -->
+<main class="wrap" id="v-reset" hidden>
+  <form class="auth" id="rs-form" novalidate>
+    <h2>Nueva contraseña</h2>
+    <div class="field"><label for="rs-pass">Contraseña nueva</label><input id="rs-pass" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres"></div>
+    <button class="btn" type="submit">Guardar contraseña</button>
+    <div class="fmsg" id="rs-msg" role="status"></div>
+  </form>
+</main>
+
+<!-- NOT AUTHORIZED -->
+<main class="wrap" id="v-noauth" hidden>
+  <div class="auth">
+    <h2 id="na-title">Tu correo aún no tiene acceso</h2>
+    <p id="na-text">Pide al administrador del tablero que agregue tu correo en la sección Equipo. Después recarga esta página.</p>
+    <button class="btn ghost" type="button" id="na-retry">Volver a intentar</button>
+  </div>
+</main>
+
+<!-- HOME -->
+<main class="wrap" id="v-home" hidden>
+  <div class="tabs" role="tablist" aria-label="Sucursal">
+    <button class="tab" role="tab" id="tab-cumbres" data-store="cumbres">Cumbres <small>Monterrey</small></button>
+    <button class="tab pf" role="tab" id="tab-plazafiesta" data-store="plazafiesta">Plaza Fiesta San Agustín <small>San Pedro</small></button>
+  </div>
+
+  <section class="strip" aria-label="Estado de la sucursal">
+    <div class="cell">
+      <span class="lbl">Fecha de apertura</span>
+      <input type="date" id="apertura" aria-label="Fecha de apertura">
+      <span class="sub" id="s-faltan">Sin fecha definida</span>
+    </div>
+    <div class="cell">
+      <span class="lbl">Avance del plazo</span>
+      <span class="big num" id="s-plazo">—</span>
+      <div class="meter"><b id="s-plazo-bar" style="width:0"></b></div>
+      <span class="sub" id="s-plazo-sub">Del inicio de la primera actividad a la apertura</span>
+    </div>
+    <div class="cell">
+      <span class="lbl">Actividades terminadas</span>
+      <span class="big num" id="s-hechas">0 de 0</span>
+      <div class="meter ok"><b id="s-hechas-bar" style="width:0"></b></div>
+      <span class="sub" id="s-hechas-sub">&nbsp;</span>
+    </div>
+    <div class="cell">
+      <span class="lbl">Hoy</span>
+      <span class="big num" id="s-hoy">—</span>
+      <div class="counts" id="s-counts"></div>
+    </div>
+    <div class="cell">
+      <span class="lbl">Presupuesto de la sucursal</span>
+      <span class="big num" id="s-ppto">$0</span>
+      <div class="meter ok"><b id="s-ppto-bar" style="width:0"></b></div>
+      <span class="sub" id="s-ppto-sub">Suma de los montos de sus actividades</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><span class="eyebrow">Cronograma</span><h2 id="g-title">Cumbres</h2></div></div>
+    <div class="gcard"><div class="gscroll"><div id="gantt"></div></div></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><span class="eyebrow">Se está haciendo ahora</span><h2>En curso y atrasadas</h2></div></div>
+    <div class="now" id="now"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div><span class="eyebrow">Presupuesto del proyecto</span><h2 class="num" id="b-total">$0</h2></div>
+      <span class="legend" id="b-sub"></span>
+    </div>
+    <div class="bscroll"><table class="btable" id="b-table"></table></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div><span class="eyebrow">Áreas involucradas</span><h2>Actividades y archivos por área</h2></div><span class="legend">Entra a un área para consultar y agregar</span></div>
+    <div class="areas" id="areas"></div>
+  </section>
+</main>
+
+<!-- AREA -->
+<main class="wrap" id="v-area" hidden>
+  <div>
+    <a class="back" href="#inicio">← Volver al cronograma</a>
+    <h1 class="area-title" id="a-title"><span class="dot"></span><span></span></h1>
+  </div>
+  <div class="chips" role="group" aria-label="Filtrar por sucursal">
+    <button class="chip" data-f="todas" id="f-todas">Ambas sucursales</button>
+    <button class="chip" data-f="cumbres" id="f-cumbres">Cumbres</button>
+    <button class="chip" data-f="plazafiesta" id="f-plazafiesta">Plaza Fiesta</button>
+  </div>
+  <div class="gcard"><div class="gscroll"><div id="a-gantt"></div></div></div>
+  <div class="area-grid">
+    <section>
+      <div class="sec-head"><h2 id="a-count">Actividades</h2></div>
+      <div class="list" id="a-list"></div>
+    </section>
+    <div>
+      <form class="form" id="form" novalidate>
+        <h3 id="f-head">Agregar actividad</h3>
+        <div class="field"><label for="f-titulo">Actividad</label><input id="f-titulo" maxlength="200" placeholder="Ej. Alta fiscal de la sucursal"></div>
+        <div class="field"><label for="f-tienda">Sucursal</label>
+          <select id="f-tienda"><option value="cumbres">Cumbres</option><option value="plazafiesta">Plaza Fiesta San Agustín</option><option value="ambas">Ambas</option></select></div>
+        <div class="row2">
+          <div class="field"><label for="f-inicio">Inicio</label><input type="date" id="f-inicio"></div>
+          <div class="field"><label for="f-fin">Fin</label><input type="date" id="f-fin"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="f-resp">Responsable</label><input id="f-resp" maxlength="80" placeholder="Nombre"></div>
+          <div class="field"><label for="f-estado">Estado</label>
+            <select id="f-estado"><option value="pendiente">Pendiente</option><option value="en_curso">En curso</option><option value="hecho">Hecho</option></select></div>
+        </div>
+        <div class="field" id="m-one"><label for="f-monto">Monto (MXN)</label><input id="f-monto" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+        <div class="row2" id="m-two" hidden>
+          <div class="field"><label for="f-monto-cu">Monto Cumbres</label><input id="f-monto-cu" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+          <div class="field"><label for="f-monto-pf">Monto Plaza Fiesta</label><input id="f-monto-pf" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+        </div>
+        <div class="field"><label for="f-notas">Notas o evidencia</label><textarea id="f-notas" maxlength="1000" placeholder="Ante quién, documento de evidencia, pendientes…"></textarea></div>
+        <div class="btns">
+          <button class="btn" type="submit" id="f-save">Agregar actividad</button>
+          <button class="btn ghost" type="button" id="f-cancel" hidden>Cancelar edición</button>
+        </div>
+        <div class="fmsg" id="f-msg" role="status"></div>
+      </form>
+      <p class="note" id="ro-note" hidden>Tu usuario es de consulta: puedes ver actividades y archivos, pero no agregarlos. Pide al administrador permiso de Editor.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head">
+      <div><span class="eyebrow">Base de archivos</span><h2 id="fl-count">Archivos</h2></div>
+      <span class="legend">Cualquier tipo de archivo (PDF, Excel, Word, imágenes…) de hasta 50 MB.</span>
+    </div>
+    <div class="fl-tools" id="fl-tools">
+      <div class="row2">
+        <div class="field"><label for="fl-tienda">Sucursal</label>
+          <select id="fl-tienda"><option value="general">General del área</option><option value="cumbres">Cumbres</option><option value="plazafiesta">Plaza Fiesta San Agustín</option><option value="ambas">Ambas</option></select></div>
+        <div class="field"><label for="fl-desc">Descripción (opcional)</label><input id="fl-desc" maxlength="200" placeholder="Ej. Constancia fiscal, contrato firmado…"></div>
+      </div>
+      <div class="fl-add">
+        <div class="drop" id="drop">
+          <input type="file" id="fl-input" multiple hidden>
+          <strong>Arrastra archivos aquí</strong>
+          <span>o</span>
+          <button type="button" class="btn" id="fl-pick">Elegir archivos</button>
+          <span id="fl-up-note" style="font-size:12.5px"></span>
+        </div>
+        <form class="linkf" id="lk-form" novalidate>
+          <span class="lbl">Agregar enlace</span>
+          <div class="field"><label for="lk-nombre">Nombre</label><input id="lk-nombre" maxlength="200" placeholder="Ej. Carpeta de planos en Drive"></div>
+          <div class="field"><label for="lk-url">Enlace (https)</label><input id="lk-url" type="url" placeholder="https://…"></div>
+          <div class="btns"><button class="btn ghost" type="submit" id="lk-save">Agregar enlace</button></div>
+        </form>
+      </div>
+      <div class="fmsg" id="fl-msg" role="status"></div>
+    </div>
+    <div class="files" id="fl-list"></div>
+  </section>
+</main>
+
+<!-- TEAM -->
+<main class="wrap" id="v-equipo" hidden>
+  <div>
+    <a class="back" href="#inicio">← Volver al cronograma</a>
+    <h1 class="area-title">Equipo</h1>
+  </div>
+  <p class="note">Solo los correos de esta lista pueden entrar. <strong>Editor</strong> agrega y modifica actividades y archivos; <strong>Consulta</strong> solo ve. Cuando agregues a alguien, pídele que entre al tablero y elija <em>Crear cuenta</em> con ese mismo correo.</p>
+  <div class="team-grid">
+    <div class="bscroll"><table class="ttable" id="t-table"></table></div>
+    <form class="form" id="t-form" novalidate>
+      <h3>Agregar persona</h3>
+      <div class="field"><label for="t-email">Correo</label><input id="t-email" type="email" placeholder="nombre@fradex.mx"></div>
+      <div class="field"><label for="t-nombre">Nombre</label><input id="t-nombre" maxlength="80" placeholder="Nombre y área"></div>
+      <div class="field"><label for="t-rol">Permiso</label>
+        <select id="t-rol"><option value="editor">Editor</option><option value="lector">Consulta</option></select></div>
+      <label class="check"><input type="checkbox" id="t-admin"> También administra el equipo</label>
+      <button class="btn" type="submit">Agregar al equipo</button>
+      <div class="fmsg" id="t-msg" role="status"></div>
+    </form>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(() => {
+const AREAS = [
+  {k:'contabilidad', n:'Contabilidad'},
+  {k:'expansion', n:'Expansión'},
+  {k:'finanzas', n:'Finanzas'},
+  {k:'gestoria', n:'Gestoría'},
+  {k:'operaciones', n:'Operaciones'},
+  {k:'recursos-humanos', n:'Recursos Humanos'},
+  {k:'mercadotecnia', n:'Mercadotecnia'},
+];
+const AREA = Object.fromEntries(AREAS.map(a => [a.k, a]));
+const STORES = {cumbres:{n:'Cumbres', full:'Cumbres'}, plazafiesta:{n:'Plaza Fiesta', full:'Plaza Fiesta San Agustín'}};
+const ESTADO = {pendiente:'Pendiente', en_curso:'En curso', hecho:'Hecho'};
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MESL = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const TIENDA_F = {general:'General del área', cumbres:'Cumbres', plazafiesta:'Plaza Fiesta', ambas:'Ambas sucursales'};
+const MAX_FILE = 50 * 1024 * 1024;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isISO = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+const dn = iso => { const [y,m,d] = iso.split('-').map(Number); return Math.round(Date.UTC(y,m-1,d)/864e5); };
+const today = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`; };
+const fmt = (iso, yr) => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${MES[m-1]}${yr ? ' ' + y : ''}`; };
+const fmtRange = (a, b) => a === b ? fmt(a, true) : `${fmt(a)} – ${fmt(b, true)}`;
+const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const extOf = n => { const p = String(n).split('.'); return p.length > 1 ? p.pop().toLowerCase() : ''; };
+const fmtSize = b => !b ? '' : b < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1024 / 1024).toFixed(1) + ' MB';
+const MXN = new Intl.NumberFormat('es-MX', {style:'currency', currency:'MXN', maximumFractionDigits:0});
+const money = n => MXN.format(Math.round(n || 0));
+const amt = v => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : 0; };
+
+/* ---------- state ---------- */
+const CFG = window.APP_CONFIG || {};
+const configured = window.supabase && /^https:\/\/.+\.supabase\.co\/?$/.test(CFG.supabaseUrl || '') && CFG.supabaseAnonKey && !/PEGA_AQUI/.test(CFG.supabaseAnonKey);
+const sb = CFG.demo && window.createDemoClient ? window.createDemoClient()
+  : configured ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey) : null;
+
+let user = null, member = null, memberState = 'none', recovering = false;
+let isAdmin = false, canWrite = false, sync = 'loading';
+let acts = [], files = [], miembros = [], urls = {};
+let config = {cumbres:{apertura:''}, plazafiesta:{apertura:''}};
+let store = lsGet('ck-store') === 'plazafiesta' ? 'plazafiesta' : 'cumbres';
+let filt = ['todas','cumbres','plazafiesta'].includes(lsGet('ck-filt')) ? lsGet('ck-filt') : 'todas';
+let editId = null, confirmDel = null, flConfirm = null, uploading = 0, channel = null;
+
+const status = a => {
+  if (a.estado === 'hecho') return 'done';
+  const t = today();
+  if (isISO(a.fin) && a.fin < t) return 'late';
+  if (a.estado === 'en_curso' || (isISO(a.inicio) && a.inicio <= t)) return 'active';
+  return 'pending';
+};
+const ST_LABEL = {done:'Hecha', late:'Atrasada', active:'En curso', pending:'Pendiente'};
+const ST_PILL = {done:'done', late:'late', active:'active', pending:''};
+const forStore = (a, s) => a.tienda === s || a.tienda === 'ambas';
+const valid = a => isISO(a.inicio) && isISO(a.fin) && AREA[a.area];
+const montoFor = (a, s) => {
+  const m = a.montos || {};
+  if (s === 'todas') return amt(m.cumbres) + amt(m.plazafiesta);
+  return forStore(a, s) ? amt(m[s]) : 0;
+};
+const parseMonto = v => {
+  const t = String(v || '').replace(/[$,\s]/g, '');
+  if (!t) return 0;
+  const n = Number(t);
+  return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : NaN;
+};
+const fileForFilter = f => filt === 'todas' || f.tienda === filt || f.tienda === 'ambas' || f.tienda === 'general';
+const myName = () => (member && member.nombre) || (user && user.user_metadata && user.user_metadata.nombre) || (user && user.email) || '';
+
+/* ---------- Gantt ---------- */
+function ganttHTML(items, opts) {
+  const {apertura = '', storeKey = '', group = true, emptyTitle, emptyText} = opts;
+  const t = today(), tn = dn(t);
+  const list = items.filter(valid).sort((a,b) => a.inicio.localeCompare(b.inicio) || a.fin.localeCompare(b.fin));
+  let s, e;
+  if (list.length) { s = Math.min(tn, ...list.map(a => dn(a.inicio))); e = Math.max(tn, ...list.map(a => dn(a.fin))); }
+  else { s = tn; e = tn + 60; }
+  if (isISO(apertura)) { s = Math.min(s, dn(apertura)); e = Math.max(e, dn(apertura)); }
+  s -= 4; e += 8;
+  const D = e - s + 1;
+  const P = n => ((n - s) / D * 100).toFixed(3);
+
+  let lines = '', mlabels = '';
+  const sd = new Date(s * 864e5);
+  let y = sd.getUTCFullYear(), m = sd.getUTCMonth();
+  for (;;) {
+    const first = Math.round(Date.UTC(y, m, 1) / 864e5);
+    if (first > e) break;
+    const next = Math.round(Date.UTC(y, m + 1, 1) / 864e5);
+    if (first >= s) lines += `<span class="g-line" style="left:${P(first)}%"></span>`;
+    const segStart = Math.max(first, s), segDays = Math.min(next, e + 1) - segStart;
+    if (segDays / D > 0.06) mlabels += `<span class="g-mlabel" style="left:${P(segStart)}%">${MESL[m]}${m === 0 || segStart === s ? ' ' + y : ''}</span>`;
+    m++; if (m > 11) { m = 0; y++; }
+  }
+  if (D <= 240) for (let n = s; n <= e; n++) if (new Date(n * 864e5).getUTCDay() === 1) lines += `<span class="g-line wk" style="left:${P(n)}%"></span>`;
+
+  const pfc = storeKey === 'plazafiesta' ? ' pf' : '';
+  let flags = `<span class="g-flag today" style="left:${P(tn + 0.5)}%">Hoy</span>`;
+  let marks = `<span class="g-line today" style="left:${P(tn + 0.5)}%"></span>`;
+  if (isISO(apertura)) {
+    flags += `<span class="g-flag open${pfc}" style="left:${P(dn(apertura) + 0.5)}%">Apertura ${fmt(apertura)}</span>`;
+    marks += `<span class="g-line open${pfc}" style="left:${P(dn(apertura) + 0.5)}%"></span>`;
+  }
+
+  const row = a => {
+    const st = status(a);
+    const w = ((dn(a.fin) - dn(a.inicio) + 1) / D * 100).toFixed(3);
+    const tienda = a.tienda === 'ambas' ? 'Ambas' : (STORES[a.tienda] ? STORES[a.tienda].n : '');
+    const sub = [a.responsable, !storeKey ? tienda : ''].filter(Boolean).join(' · ') || ST_LABEL[st];
+    const mt = montoFor(a, storeKey || 'todas');
+    const tip = `${a.titulo} · ${AREA[a.area].n} · ${fmtRange(a.inicio, a.fin)} · ${ST_LABEL[st]}${a.responsable ? ' · ' + a.responsable : ''}${mt ? ' · ' + money(mt) : ''}`;
+    return `<div class="g-row"><div class="g-label"><span class="g-title" title="${esc(a.titulo)}">${esc(a.titulo)}</span><span class="g-sub">${esc(sub)}</span></div>`
+      + `<div class="g-track"><a class="bar st-${st}" href="#${a.area}" style="left:${P(dn(a.inicio))}%;width:${w}%;--c:var(--a-${a.area})" title="${esc(tip)}">${st === 'done' ? '✓ ' : ''}${esc(fmtRange(a.inicio, a.fin))}</a></div></div>`;
+  };
+
+  let body = '';
+  if (!list.length) {
+    body = `<div class="g-row"><div class="g-empty"><strong>${esc(emptyTitle)}</strong>${esc(emptyText)}</div></div>`;
+  } else if (group) {
+    for (const ar of AREAS) {
+      const its = list.filter(a => a.area === ar.k);
+      if (!its.length) continue;
+      body += `<div class="g-group"><div class="g-label"><span class="dot" style="--c:var(--a-${ar.k})"></span><a href="#${ar.k}">${ar.n}</a><span class="g-sub">${its.length}</span></div><div></div></div>`;
+      body += its.map(row).join('');
+    }
+  } else body = list.map(row).join('');
+
+  return `<div class="gantt${group ? '' : ' g-flat'}"><div class="g-overlay">${lines}${marks}</div>`
+    + `<div class="g-head"><div></div><div class="g-track">${mlabels}${flags}</div></div>${body}</div>`;
+}
+
+/* ---------- Home ---------- */
+function renderHome() {
+  const t = today();
+  for (const k of Object.keys(STORES)) $('#tab-' + k).setAttribute('aria-selected', String(k === store));
+  const ap = (config[store] && config[store].apertura) || '';
+  const inp = $('#apertura');
+  if (document.activeElement !== inp) inp.value = ap;
+  inp.disabled = !canWrite;
+
+  const items = acts.filter(a => valid(a) && forStore(a, store));
+  const st = items.map(status);
+  const cnt = k => st.filter(x => x === k).length;
+  const done = cnt('done'), active = cnt('active'), late = cnt('late'), pend = cnt('pending');
+
+  $('#s-faltan').textContent = !ap ? 'Sin fecha definida'
+    : dn(ap) > dn(t) ? `Faltan ${dn(ap) - dn(t)} días`
+    : dn(ap) === dn(t) ? 'Abre hoy' : `Abrió hace ${dn(t) - dn(ap)} días`;
+
+  if (items.length) {
+    const s0 = Math.min(...items.map(a => dn(a.inicio)));
+    const e0 = ap ? dn(ap) : Math.max(...items.map(a => dn(a.fin)));
+    const total = Math.max(1, e0 - s0), el = Math.min(total, Math.max(0, dn(t) - s0));
+    const pct = Math.round(el / total * 100);
+    $('#s-plazo').textContent = pct + ' %';
+    $('#s-plazo-bar').style.width = pct + '%';
+    $('#s-plazo-sub').textContent = `Día ${el} de ${total}${ap ? ' hasta la apertura' : ' hasta la última actividad'}`;
+  } else {
+    $('#s-plazo').textContent = '—'; $('#s-plazo-bar').style.width = '0';
+    $('#s-plazo-sub').textContent = 'Se calcula al registrar actividades';
+  }
+  $('#s-hechas').textContent = `${done} de ${items.length}`;
+  $('#s-hechas-bar').style.width = items.length ? (done / items.length * 100) + '%' : '0';
+  $('#s-hechas-sub').textContent = items.length ? `${Math.round(done / items.length * 100)} % completado` : 'Aún sin actividades';
+  $('#s-hoy').textContent = fmt(t, true);
+  $('#s-counts').innerHTML = `<span class="pill active">${active} en curso</span><span class="pill late">${late} atrasadas</span><span class="pill">${pend} por iniciar</span>`;
+
+  const pTot = items.reduce((s, a) => s + montoFor(a, store), 0);
+  const pDone = items.filter(a => status(a) === 'done').reduce((s, a) => s + montoFor(a, store), 0);
+  $('#s-ppto').textContent = money(pTot);
+  $('#s-ppto-bar').style.width = pTot ? (pDone / pTot * 100) + '%' : '0';
+  $('#s-ppto-sub').textContent = pTot ? `${money(pDone)} en actividades terminadas` : 'Se suma al capturar montos en las actividades';
+
+  const all = acts.filter(valid);
+  const cell = (n, sel) => `<td class="${sel ? 'sel ' : ''}${n ? '' : 'zero'}">${money(n)}</td>`;
+  let tCU = 0, tPF = 0, tDone = 0;
+  const rows = AREAS.map(ar => {
+    const its = all.filter(a => a.area === ar.k);
+    const cu = its.reduce((s, a) => s + montoFor(a, 'cumbres'), 0);
+    const pf = its.reduce((s, a) => s + montoFor(a, 'plazafiesta'), 0);
+    const hd = its.filter(a => a.estado === 'hecho').reduce((s, a) => s + montoFor(a, 'todas'), 0);
+    tCU += cu; tPF += pf; tDone += hd;
+    const tot = cu + pf, pct = tot ? Math.round(hd / tot * 100) : 0;
+    return `<tr><td><a href="#${ar.k}"><span class="dot" style="--c:var(--a-${ar.k})"></span>${ar.n}</a></td>${cell(cu, store === 'cumbres')}${cell(pf, store === 'plazafiesta')}${cell(tot)}`
+      + `<td><span class="ejec">${tot ? pct + ' %' : '—'}<span class="meter ok"><b style="width:${pct}%"></b></span></span></td></tr>`;
+  }).join('');
+  const gt = tCU + tPF, gp = gt ? Math.round(tDone / gt * 100) : 0;
+  $('#b-total').textContent = money(gt);
+  $('#b-sub').textContent = gt ? `Cumbres ${money(tCU)} · Plaza Fiesta ${money(tPF)} · ${money(tDone)} en actividades terminadas` : 'Se calcula con los montos que cada área capture en sus actividades';
+  $('#b-table').innerHTML = `<thead><tr><th>Área</th><th class="${store === 'cumbres' ? 'sel' : ''}">Cumbres</th><th class="${store === 'plazafiesta' ? 'sel' : ''}">Plaza Fiesta</th><th>Total</th><th>Terminado</th></tr></thead>`
+    + `<tbody>${rows}</tbody><tfoot><tr><td>Total del proyecto</td>${cell(tCU, store === 'cumbres')}${cell(tPF, store === 'plazafiesta')}${cell(gt)}<td><span class="ejec">${gt ? gp + ' %' : '—'}<span class="meter ok"><b style="width:${gp}%"></b></span></span></td></tr></tfoot>`;
+
+  $('#g-title').textContent = STORES[store].full;
+  $('#gantt').innerHTML = ganttHTML(items, {apertura: ap, storeKey: store, group: true,
+    emptyTitle: sync === 'loading' ? 'Cargando actividades…' : `Aún no hay actividades para ${STORES[store].full}`,
+    emptyText: sync === 'loading' ? '' : 'Cada área agrega las suyas desde su sección, abajo, y aparecen aquí al guardarlas.'});
+
+  const now = items.filter(a => ['active','late'].includes(status(a))).sort((a,b) => a.fin.localeCompare(b.fin));
+  $('#now').innerHTML = now.length ? now.map(a => {
+    const s = status(a);
+    const left = dn(a.fin) - dn(t);
+    const when = s === 'late' ? `venció hace ${-left} ${-left === 1 ? 'día' : 'días'}` : left === 0 ? 'vence hoy' : `vence en ${left} ${left === 1 ? 'día' : 'días'}`;
+    return `<a class="now-item" href="#${a.area}"><span class="dot" style="--c:var(--a-${a.area})"></span>`
+      + `<span style="min-width:0"><span class="t">${esc(a.titulo)}</span><span class="m">${AREA[a.area].n} · ${esc(fmtRange(a.inicio, a.fin))}${a.responsable ? ' · ' + esc(a.responsable) : ''}</span></span>`
+      + `<span class="pill ${ST_PILL[s]}">${ST_LABEL[s]} · ${when}</span></a>`;
+  }).join('') : `<div class="now-empty">No hay actividades en curso hoy para esta sucursal.</div>`;
+
+  $('#areas').innerHTML = AREAS.map(ar => {
+    const its = items.filter(a => a.area === ar.k), ss = its.map(status);
+    const c = k => ss.filter(x => x === k).length;
+    const nf = files.filter(f => f.area === ar.k && (f.tienda === store || f.tienda === 'ambas' || f.tienda === 'general')).length;
+    return `<a class="acard" href="#${ar.k}" style="--c:var(--a-${ar.k})"><h3><span class="dot"></span>${ar.n}</h3>`
+      + `<div class="counts"><span class="pill">${its.length} actividades</span><span class="pill">${nf} archivos</span><span class="pill">${money(its.reduce((s, a) => s + montoFor(a, store), 0))}</span>${c('active') ? `<span class="pill active">${c('active')} en curso</span>` : ''}${c('late') ? `<span class="pill late">${c('late')} atrasadas</span>` : ''}${c('done') ? `<span class="pill done">${c('done')} hechas</span>` : ''}</div>`
+      + `<span class="go">Ver actividades y archivos →</span></a>`;
+  }).join('');
+}
+
+/* ---------- Area ---------- */
+function renderArea(k) {
+  const ar = AREA[k];
+  const title = $('#a-title');
+  title.style.setProperty('--c', `var(--a-${k})`);
+  title.lastElementChild.textContent = ar.n;
+  for (const f of ['todas','cumbres','plazafiesta']) $('#f-' + f).setAttribute('aria-pressed', String(f === filt));
+
+  const items = acts.filter(a => valid(a) && a.area === k && (filt === 'todas' || forStore(a, filt)))
+    .sort((a,b) => a.inicio.localeCompare(b.inicio) || a.fin.localeCompare(b.fin));
+  const ap = filt !== 'todas' ? ((config[filt] && config[filt].apertura) || '') : '';
+  $('#a-gantt').innerHTML = ganttHTML(items, {apertura: ap, storeKey: filt !== 'todas' ? filt : '', group: false,
+    emptyTitle: sync === 'loading' ? 'Cargando actividades…' : `${ar.n} aún no tiene actividades${filt !== 'todas' ? ' en ' + STORES[filt].full : ''}`,
+    emptyText: sync === 'loading' ? '' : (canWrite ? 'Agrega la primera con el formulario y aparecerá en el cronograma de la sucursal.' : '')});
+
+  const aTot = items.reduce((s, a) => s + montoFor(a, filt), 0);
+  $('#a-count').textContent = `${items.length} ${items.length === 1 ? 'actividad' : 'actividades'} · ${money(aTot)}`;
+  $('#form').hidden = !canWrite;
+  $('#ro-note').hidden = canWrite;
+
+  $('#a-list').innerHTML = items.length ? items.map(a => {
+    const s = status(a);
+    const id = esc(a.id);
+    const tienda = a.tienda === 'ambas' ? 'Ambas sucursales' : (STORES[a.tienda] ? STORES[a.tienda].full : '');
+    const actsHTML = !canWrite ? `<span class="pill ${ST_PILL[s]}">${ST_LABEL[s]}</span>`
+      : confirmDel === a.id
+        ? `<span class="m" style="font-size:13px">¿Eliminar?</span><button class="lnk danger" data-act="del-yes" data-id="${id}">Sí, eliminar</button><button class="lnk" data-act="del-no">No</button>`
+        : `<select data-act="estado" data-id="${id}" aria-label="Estado">${Object.entries(ESTADO).map(([v,l]) => `<option value="${v}"${(a.estado || 'pendiente') === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`
+          + `<button class="lnk" data-act="edit" data-id="${id}">Editar</button><button class="lnk danger" data-act="del" data-id="${id}">Eliminar</button>`;
+    const m = a.montos || {};
+    const montoTxt = montoFor(a, 'todas') ? `<span class="money">${a.tienda === 'ambas' ? `${money(amt(m.cumbres))} CU + ${money(amt(m.plazafiesta))} PF` : money(montoFor(a, 'todas'))}</span>` : '';
+    return `<div class="item${editId === a.id ? ' editing' : ''}"><div style="min-width:0"><div class="t">${esc(a.titulo)}</div>`
+      + `<div class="m"><span class="store-tag">${esc(tienda)}</span><span class="num">${esc(fmtRange(a.inicio, a.fin))}</span>${montoTxt}${a.responsable ? `<span>Resp.: ${esc(a.responsable)}</span>` : ''}${s === 'late' ? '<span class="pill late">Atrasada</span>' : s === 'active' ? '<span class="pill active">En curso</span>' : ''}</div>`
+      + `${a.notas ? `<div class="n">${esc(a.notas)}</div>` : ''}${a.creado_por_nombre ? `<div class="m">Capturó ${esc(a.creado_por_nombre)}</div>` : ''}</div><div class="acts">${actsHTML}</div></div>`;
+  }).join('') : `<div class="now-empty">Sin actividades registradas${filt !== 'todas' ? ' para esta sucursal' : ''}.</div>`;
+  renderFiles(k);
+}
+
+function renderFiles(k) {
+  $('#fl-tools').hidden = !canWrite;
+  $('#fl-up-note').textContent = uploading ? `Subiendo ${uploading} ${uploading === 1 ? 'archivo' : 'archivos'}…` : '';
+  $('#fl-pick').disabled = !!uploading;
+
+  const list = files.filter(f => f.area === k && fileForFilter(f)).sort((a,b) => String(b.subido || '').localeCompare(String(a.subido || '')));
+  $('#fl-count').textContent = `${list.length} ${list.length === 1 ? 'archivo' : 'archivos'}`;
+  if (!list.length) {
+    $('#fl-list').innerHTML = `<div class="fl-empty">${sync === 'loading' ? 'Cargando archivos…' : 'Aún no hay archivos en esta área. Sube contratos, constancias, planos o fotos y quedarán disponibles para todo el equipo.'}</div>`;
+    return;
+  }
+  $('#fl-list').innerHTML = list.map(f => {
+    const isLink = f.tipo === 'enlace';
+    const href = isLink ? (/^https:\/\//i.test(f.url || '') ? f.url : '') : (urls[f.ruta] || '');
+    const ct = String(f.content_type || '');
+    const isImg = !isLink && ct.startsWith('image/') && href;
+    const badge = isLink ? 'ENLACE' : (extOf(f.nombre).toUpperCase().slice(0, 5) || 'ARCHIVO');
+    const thumb = isImg ? `<img src="${esc(href)}" alt="" loading="lazy">` : `<span class="ftype">${esc(badge)}</span>`;
+    const date = isISO(String(f.subido || '').slice(0, 10)) ? fmt(String(f.subido).slice(0, 10), true) : '';
+    const act = !canWrite ? '' : flConfirm === f.id
+      ? `<span class="meta">¿Eliminar?</span><button class="lnk danger" data-fl="del-yes" data-id="${esc(f.id)}">Sí, eliminar</button><button class="lnk" data-fl="del-no">No</button>`
+      : `<button class="lnk danger" data-fl="del" data-id="${esc(f.id)}">Eliminar</button>`;
+    const open = href ? `href="${esc(href)}" target="_blank" rel="noopener noreferrer"` : '';
+    return `<div class="file" style="--c:var(--a-${k})"><a class="thumb" ${open} tabindex="-1" aria-hidden="true">${thumb}</a><div class="body">`
+      + `<a class="name" ${open}>${esc(f.nombre || 'Sin nombre')}</a>`
+      + `<span class="meta">${esc(TIENDA_F[f.tienda] || '')}${f.tamano ? ' · ' + fmtSize(f.tamano) : ''}${date ? ' · ' + date : ''}</span>`
+      + (f.subido_por_nombre ? `<span class="meta">Subido por ${esc(f.subido_por_nombre)}</span>` : '')
+      + (f.descripcion ? `<span class="desc">${esc(f.descripcion)}</span>` : '')
+      + `<div class="fact">${act}</div></div></div>`;
+  }).join('');
+}
+
+/* ---------- Team ---------- */
+function renderTeam() {
+  const myEmail = user ? String(user.email || '').toLowerCase() : '';
+  const list = [...miembros].sort((a,b) => (a.nombre || a.email).localeCompare(b.nombre || b.email));
+  $('#t-table').innerHTML = `<thead><tr><th>Persona</th><th>Permiso</th><th>Administra</th><th></th></tr></thead><tbody>`
+    + list.map(m => {
+      const self = m.email === myEmail;
+      const e = esc(m.email);
+      return `<tr><td><div>${esc(m.nombre || '—')}</div><div class="em">${e}</div></td>`
+        + `<td><select data-t="rol" data-email="${e}"${self ? ' disabled' : ''}><option value="editor"${m.rol === 'editor' ? ' selected' : ''}>Editor</option><option value="lector"${m.rol === 'lector' ? ' selected' : ''}>Consulta</option></select></td>`
+        + `<td><input type="checkbox" data-t="admin" data-email="${e}"${m.admin ? ' checked' : ''}${self ? ' disabled' : ''} aria-label="Administra"></td>`
+        + `<td>${self ? '<span class="em">Tú</span>' : `<button class="lnk danger" data-t="del" data-email="${e}">Quitar</button>`}</td></tr>`;
+    }).join('') + `</tbody>`;
+}
+
+/* ---------- routing & render ---------- */
+const route = () => { const h = location.hash.slice(1); return AREA[h] ? h : (h === 'equipo' ? 'equipo' : null); };
+const VIEWS = ['setup','login','reset','noauth','home','area','equipo'];
+const show = v => VIEWS.forEach(x => { $('#v-' + x).hidden = x !== v; });
+
+function render() {
+  const sy = $('#sync');
+  sy.dataset.s = sync;
+  sy.lastElementChild.textContent = !user ? '' : ({loading:'Cargando datos…', ready:'Datos en vivo · todos ven lo mismo', slow:'Reconectando…', error:'No se pudieron cargar los datos. Recarga la página.'}[sync] || '');
+  sy.hidden = !user || memberState !== 'ok';
+
+  $('#who').hidden = !user;
+  if (user) {
+    $('#who-name').textContent = myName();
+    $('#who-role').textContent = memberState !== 'ok' ? '' : isAdmin ? 'Administrador' : canWrite ? 'Editor' : 'Consulta';
+    $('#who-role').hidden = memberState !== 'ok';
+    $('#who-team').hidden = !isAdmin;
+  }
+
+  if (!sb) return show('setup');
+  if (recovering) return show('reset');
+  if (!user) return show('login');
+  if (memberState === 'loading') { $('#na-title').textContent = 'Verificando acceso…'; $('#na-text').textContent = ''; $('#na-retry').hidden = true; return show('noauth'); }
+  if (memberState !== 'ok') {
+    $('#na-title').textContent = memberState === 'error' ? 'No se pudo verificar tu acceso' : 'Tu correo aún no tiene acceso';
+    $('#na-text').textContent = memberState === 'error' ? 'Revisa tu conexión e intenta de nuevo.' : `Pide al administrador del tablero que agregue ${user.email} en la sección Equipo y vuelve a intentar.`;
+    $('#na-retry').hidden = false;
+    return show('noauth');
+  }
+  const k = route();
+  if (k === 'equipo' && isAdmin) { show('equipo'); renderTeam(); }
+  else if (k && k !== 'equipo') { show('area'); renderArea(k); }
+  else { show('home'); renderHome(); }
+}
+let lastRoute = route();
+window.addEventListener('hashchange', () => {
+  const k = route();
+  if (k !== lastRoute) { resetForm(); flConfirm = null; lastRoute = k; window.scrollTo(0, 0); }
+  render();
+});
+
+/* ---------- data ---------- */
+async function loadAll() {
+  try {
+    const [a, f, c, m] = await Promise.all([
+      sb.from('actividades').select('*'),
+      sb.from('archivos').select('*'),
+      sb.from('config').select('valor').eq('clave', 'tiendas').maybeSingle(),
+      sb.from('miembros').select('email,nombre,rol,admin'),
+    ]);
+    const err = a.error || f.error || c.error || m.error;
+    if (err) throw err;
+    acts = a.data || [];
+    files = f.data || [];
+    miembros = m.data || [];
+    const v = (c.data && c.data.valor) || {};
+    config = {cumbres:{apertura: isISO(v.cumbres && v.cumbres.apertura) ? v.cumbres.apertura : ''}, plazafiesta:{apertura: isISO(v.plazafiesta && v.plazafiesta.apertura) ? v.plazafiesta.apertura : ''}};
+    const paths = files.filter(x => x.tipo === 'archivo' && x.ruta).map(x => x.ruta);
+    const nextUrls = {};
+    if (paths.length) {
+      const {data: su} = await sb.storage.from('archivos').createSignedUrls(paths, 3600);
+      (su || []).forEach(s => { if (s && s.signedUrl && s.path) nextUrls[s.path] = s.signedUrl; });
+    }
+    urls = nextUrls;
+    // keep own membership fresh (role changes by an admin)
+    const mine = miembros.find(x => x.email === String(user.email || '').toLowerCase());
+    if (mine) { member = mine; isAdmin = !!mine.admin; canWrite = mine.rol === 'editor' || isAdmin; }
+    else { memberState = 'none'; }
+    sync = 'ready';
+  } catch (e) {
+    console.error(e);
+    sync = 'error';
+  }
+  render();
+}
+let reloadTimer = null;
+const queueReload = () => { clearTimeout(reloadTimer); reloadTimer = setTimeout(loadAll, 400); };
+
+function subscribe() {
+  if (channel) return;
+  channel = sb.channel('tablero-apertura');
+  for (const table of ['actividades', 'archivos', 'config', 'miembros'])
+    channel.on('postgres_changes', {event: '*', schema: 'public', table}, queueReload);
+  channel.subscribe(st => {
+    if (st === 'SUBSCRIBED') { if (sync !== 'error') sync = 'ready'; }
+    else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') sync = 'slow';
+    render();
+  });
+}
+function unsubscribe() { if (channel) { sb.removeChannel(channel); channel = null; } }
+
+async function startMember() {
+  memberState = 'loading'; sync = 'loading'; render();
+  const email = String(user.email || '').toLowerCase();
+  const {data, error} = await sb.from('miembros').select('email,nombre,rol,admin').eq('email', email).maybeSingle();
+  if (error) { memberState = 'error'; return render(); }
+  if (!data) { memberState = 'none'; return render(); }
+  member = data; isAdmin = !!data.admin; canWrite = data.rol === 'editor' || isAdmin; memberState = 'ok';
+  await loadAll();
+  subscribe();
+}
+setInterval(() => { if (memberState === 'ok') loadAll(); }, 45 * 60 * 1000); // refresh file links before they expire
+
+/* ---------- auth ---------- */
+let lgMode = 'login';
+const lgMsg = (t, err) => { const m = $('#lg-msg'); m.textContent = t; m.className = 'fmsg' + (err ? ' err' : ''); };
+function setLgMode(mode) {
+  lgMode = mode;
+  $('#lg-m-in').setAttribute('aria-pressed', String(mode === 'login'));
+  $('#lg-m-up').setAttribute('aria-pressed', String(mode === 'signup'));
+  $('#lg-nombre-f').hidden = mode !== 'signup';
+  $('#lg-title').textContent = mode === 'signup' ? 'Crear tu cuenta' : 'Entrar al tablero';
+  $('#lg-submit').textContent = mode === 'signup' ? 'Crear cuenta' : 'Iniciar sesión';
+  $('#lg-pass').autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
+  $('#lg-help').textContent = mode === 'signup' ? 'Usa el correo que el administrador agregó al equipo y elige una contraseña.' : 'Usa el correo que el administrador dio de alta en el equipo.';
+  lgMsg('');
+}
+$('#lg-m-in').addEventListener('click', () => setLgMode('login'));
+$('#lg-m-up').addEventListener('click', () => setLgMode('signup'));
+const AUTH_ERR = m => {
+  const s = String(m || '');
+  if (/invalid login credentials/i.test(s)) return 'Correo o contraseña incorrectos.';
+  if (/email not confirmed/i.test(s)) return 'Confirma tu correo con el enlace que te enviamos y vuelve a entrar.';
+  if (/already registered|already been registered/i.test(s)) return 'Ese correo ya tiene cuenta. Elige "Iniciar sesión".';
+  if (/password should be at least|weak/i.test(s)) return 'La contraseña debe tener al menos 8 caracteres.';
+  if (/rate limit|too many/i.test(s)) return 'Demasiados intentos. Espera unos minutos.';
+  return 'No se pudo completar. Revisa tus datos e intenta de nuevo.';
+};
+$('#lg-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#lg-email').value.trim().toLowerCase(), password = $('#lg-pass').value;
+  if (!/^\S+@\S+\.\S+$/.test(email)) return lgMsg('Escribe un correo válido.', true);
+  if (password.length < 8) return lgMsg('La contraseña debe tener al menos 8 caracteres.', true);
+  const btn = $('#lg-submit'); btn.disabled = true; lgMsg('');
+  try {
+    if (lgMode === 'signup') {
+      const nombre = $('#lg-nombre').value.trim();
+      if (!nombre) { btn.disabled = false; return lgMsg('Escribe tu nombre.', true); }
+      const {data, error} = await sb.auth.signUp({email, password, options: {data: {nombre}, emailRedirectTo: location.origin + location.pathname}});
+      if (error) return lgMsg(AUTH_ERR(error.message), true);
+      if (!data.session) lgMsg('Cuenta creada. Te enviamos un correo para confirmarla; después inicia sesión.');
+    } else {
+      const {error} = await sb.auth.signInWithPassword({email, password});
+      if (error) return lgMsg(AUTH_ERR(error.message), true);
+    }
+  } catch { lgMsg('Sin conexión. Intenta de nuevo.', true); }
+  finally { btn.disabled = false; }
+});
+$('#lg-forgot').addEventListener('click', async () => {
+  const email = $('#lg-email').value.trim().toLowerCase();
+  if (!/^\S+@\S+\.\S+$/.test(email)) return lgMsg('Escribe tu correo arriba y vuelve a pulsar "¿Olvidaste tu contraseña?".', true);
+  const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname});
+  lgMsg(error ? AUTH_ERR(error.message) : 'Si el correo tiene cuenta, te llegará un enlace para crear una contraseña nueva.', !!error);
+});
+$('#rs-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const password = $('#rs-pass').value;
+  const m = $('#rs-msg');
+  if (password.length < 8) { m.textContent = 'La contraseña debe tener al menos 8 caracteres.'; m.className = 'fmsg err'; return; }
+  const {error} = await sb.auth.updateUser({password});
+  if (error) { m.textContent = AUTH_ERR(error.message); m.className = 'fmsg err'; return; }
+  recovering = false; history.replaceState(null, '', location.pathname); render();
+});
+$('#logout').addEventListener('click', async () => { await sb.auth.signOut(); });
+$('#na-retry').addEventListener('click', () => { if (user) startMember(); });
+
+if (sb) {
+  sb.auth.onAuthStateChange((event, session) => {
+    // defer: avoid calling Supabase inside the auth callback
+    setTimeout(() => {
+      if (event === 'PASSWORD_RECOVERY') { recovering = true; }
+      const next = session ? session.user : null;
+      const changed = (next && next.id) !== (user && user.id);
+      user = next;
+      if (!user) { unsubscribe(); member = null; memberState = 'none'; isAdmin = false; canWrite = false; acts = []; files = []; miembros = []; urls = {}; render(); return; }
+      if (changed) startMember(); else render();
+    }, 0);
+  });
+}
+
+/* ---------- activity events ---------- */
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { store = b.dataset.store; lsSet('ck-store', store); render(); }));
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+  filt = b.dataset.f; lsSet('ck-filt', filt);
+  if (filt !== 'todas' && !editId) { $('#f-tienda').value = filt; syncMontoFields(); }
+  render();
+}));
+
+$('#apertura').addEventListener('change', async e => {
+  const v = e.target.value;
+  if (v && !isISO(v)) return;
+  const next = {cumbres:{...config.cumbres}, plazafiesta:{...config.plazafiesta}};
+  next[store].apertura = v;
+  const {error} = await sb.from('config').upsert({clave: 'tiendas', valor: next, actualizado: new Date().toISOString()});
+  if (!error) { config = next; render(); }
+});
+
+function syncMontoFields() {
+  const both = $('#f-tienda').value === 'ambas';
+  $('#m-one').hidden = both;
+  $('#m-two').hidden = !both;
+}
+const msg = (t, err) => { const m = $('#f-msg'); m.textContent = t; m.className = 'fmsg' + (err ? ' err' : ''); };
+function resetForm() {
+  editId = null; confirmDel = null;
+  $('#form').reset();
+  if (filt !== 'todas') $('#f-tienda').value = filt;
+  syncMontoFields();
+  $('#f-head').textContent = 'Agregar actividad';
+  $('#f-save').textContent = 'Agregar actividad';
+  $('#f-cancel').hidden = true;
+  msg('');
+}
+$('#f-cancel').addEventListener('click', () => { resetForm(); render(); });
+$('#f-tienda').addEventListener('change', syncMontoFields);
+
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const area = route();
+  if (!area || !AREA[area]) return;
+  const data = {
+    titulo: $('#f-titulo').value.trim(),
+    area,
+    tienda: $('#f-tienda').value,
+    inicio: $('#f-inicio').value,
+    fin: $('#f-fin').value,
+    responsable: $('#f-resp').value.trim(),
+    estado: $('#f-estado').value,
+    notas: $('#f-notas').value.trim(),
+    actualizado: new Date().toISOString(),
+  };
+  if (!data.titulo) return msg('Escribe el nombre de la actividad.', true);
+  if (!isISO(data.inicio) || !isISO(data.fin)) return msg('Indica la fecha de inicio y la de fin.', true);
+  if (data.fin < data.inicio) return msg('La fecha de fin no puede ser anterior al inicio.', true);
+  if (data.tienda === 'ambas') {
+    const cu = parseMonto($('#f-monto-cu').value), pf = parseMonto($('#f-monto-pf').value);
+    if (Number.isNaN(cu) || Number.isNaN(pf)) return msg('Escribe los montos solo con números, por ejemplo 150000.', true);
+    data.montos = {cumbres: cu, plazafiesta: pf};
+  } else {
+    const m = parseMonto($('#f-monto').value);
+    if (Number.isNaN(m)) return msg('Escribe el monto solo con números, por ejemplo 150000.', true);
+    data.montos = {[data.tienda]: m};
+  }
+  const btn = $('#f-save'); btn.disabled = true;
+  try {
+    let res;
+    if (editId) res = await sb.from('actividades').update(data).eq('id', editId);
+    else res = await sb.from('actividades').insert({...data, creado_por_nombre: myName()});
+    if (res.error) throw res.error;
+    const wasEdit = !!editId, keepStore = data.tienda;
+    resetForm();
+    if (!wasEdit) { $('#f-tienda').value = keepStore; syncMontoFields(); }
+    msg(wasEdit ? 'Cambios guardados.' : 'Actividad agregada al cronograma.');
+    loadAll();
+  } catch (err) {
+    console.error(err);
+    msg('No se pudo guardar. Revisa tu conexión o tus permisos e intenta de nuevo.', true);
+  } finally { btn.disabled = false; }
+});
+
+$('#a-list').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-act]');
+  if (!b) return;
+  const id = b.dataset.id, act = b.dataset.act;
+  if (act === 'edit') {
+    const a = acts.find(x => x.id === id); if (!a) return;
+    editId = id; confirmDel = null;
+    $('#f-titulo').value = a.titulo || '';
+    $('#f-tienda').value = a.tienda || 'cumbres';
+    $('#f-inicio').value = a.inicio || '';
+    $('#f-fin').value = a.fin || '';
+    $('#f-resp').value = a.responsable || '';
+    $('#f-estado').value = a.estado || 'pendiente';
+    $('#f-notas').value = a.notas || '';
+    const mm = a.montos || {};
+    $('#f-monto').value = amt(mm[a.tienda]) || '';
+    $('#f-monto-cu').value = amt(mm.cumbres) || '';
+    $('#f-monto-pf').value = amt(mm.plazafiesta) || '';
+    syncMontoFields();
+    $('#f-head').textContent = 'Editar actividad';
+    $('#f-save').textContent = 'Guardar cambios';
+    $('#f-cancel').hidden = false;
+    msg('');
+    render();
+    $('#f-titulo').focus();
+  } else if (act === 'del') { confirmDel = id; render(); }
+  else if (act === 'del-no') { confirmDel = null; render(); }
+  else if (act === 'del-yes') {
+    confirmDel = null;
+    const {error} = await sb.from('actividades').delete().eq('id', id);
+    if (!error && editId === id) resetForm();
+    loadAll();
+  }
+});
+$('#a-list').addEventListener('change', async e => {
+  const s = e.target.closest('select[data-act="estado"]');
+  if (!s) return;
+  await sb.from('actividades').update({estado: s.value, actualizado: new Date().toISOString()}).eq('id', s.dataset.id);
+  loadAll();
+});
+
+/* ---------- file events ---------- */
+const flMsg = (t, err) => { const m = $('#fl-msg'); m.textContent = t; m.className = 'fmsg' + (err ? ' err' : ''); };
+const safeName = n => String(n).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^_+|_+$/g, '').slice(-120) || 'archivo';
+async function uploadFiles(list) {
+  const area = route(); if (!area || !AREA[area] || !canWrite) return;
+  const tienda = $('#fl-tienda').value, descripcion = $('#fl-desc').value.trim();
+  const errs = []; let ok = 0;
+  const todo = [...list];
+  uploading = todo.length; render();
+  for (const f of todo) {
+    if (!f.size) errs.push(`${f.name}: el archivo está vacío.`);
+    else if (f.size > MAX_FILE) errs.push(`${f.name}: pesa más de 50 MB.`);
+    else {
+      const ruta = `${area}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeName(f.name)}`;
+      const up = await sb.storage.from('archivos').upload(ruta, f, {contentType: f.type || 'application/octet-stream', upsert: false});
+      if (up.error) { errs.push(`${f.name}: no se pudo subir.`); console.error(up.error); }
+      else {
+        const ins = await sb.from('archivos').insert({area, tienda, tipo: 'archivo', nombre: f.name.slice(0, 200), ruta,
+          content_type: f.type || 'application/octet-stream', tamano: f.size, descripcion, subido_por_nombre: myName()});
+        if (ins.error) { errs.push(`${f.name}: no se pudo registrar.`); await sb.storage.from('archivos').remove([ruta]); }
+        else ok++;
+      }
+    }
+    uploading--; render();
+  }
+  if (ok) $('#fl-desc').value = '';
+  flMsg([ok ? `${ok} ${ok === 1 ? 'archivo subido' : 'archivos subidos'}.` : '', ...errs].filter(Boolean).join(' '), errs.length > 0);
+  loadAll();
+}
+$('#fl-pick').addEventListener('click', () => $('#fl-input').click());
+$('#fl-input').addEventListener('change', e => { const l = e.target.files; if (l && l.length) uploadFiles(l); e.target.value = ''; });
+const drop = $('#drop');
+['dragenter','dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { const l = e.dataTransfer && e.dataTransfer.files; if (l && l.length && !uploading) uploadFiles(l); });
+
+$('#lk-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const area = route(); if (!area || !AREA[area]) return;
+  const nombre = $('#lk-nombre').value.trim(), url = $('#lk-url').value.trim();
+  if (!nombre) return flMsg('Escribe el nombre del enlace.', true);
+  if (!/^https:\/\/\S+$/i.test(url)) return flMsg('El enlace debe empezar con https://', true);
+  const btn = $('#lk-save'); btn.disabled = true;
+  const {error} = await sb.from('archivos').insert({area, tienda: $('#fl-tienda').value, tipo: 'enlace', nombre, url,
+    descripcion: $('#fl-desc').value.trim(), subido_por_nombre: myName()});
+  btn.disabled = false;
+  if (error) return flMsg('No se pudo guardar el enlace. Intenta de nuevo.', true);
+  $('#lk-nombre').value = ''; $('#lk-url').value = ''; $('#fl-desc').value = '';
+  flMsg('Enlace agregado.');
+  loadAll();
+});
+
+$('#fl-list').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-fl]');
+  if (!b) return;
+  const a = b.dataset.fl, id = b.dataset.id;
+  if (a === 'del') { flConfirm = id; return render(); }
+  if (a === 'del-no') { flConfirm = null; return render(); }
+  if (a === 'del-yes') {
+    flConfirm = null;
+    const f = files.find(x => x.id === id);
+    if (!f) return render();
+    if (f.tipo === 'archivo' && f.ruta) await sb.storage.from('archivos').remove([f.ruta]);
+    const {error} = await sb.from('archivos').delete().eq('id', id);
+    flMsg(error ? 'No se pudo eliminar. Intenta de nuevo.' : 'Archivo eliminado.', !!error);
+    loadAll();
+  }
+});
+
+/* ---------- team events ---------- */
+const tMsg = (t, err) => { const m = $('#t-msg'); m.textContent = t; m.className = 'fmsg' + (err ? ' err' : ''); };
+$('#t-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('#t-email').value.trim().toLowerCase();
+  if (!/^\S+@\S+\.\S+$/.test(email)) return tMsg('Escribe un correo válido.', true);
+  if (miembros.some(m => m.email === email)) return tMsg('Ese correo ya está en el equipo.', true);
+  const {error} = await sb.from('miembros').insert({email, nombre: $('#t-nombre').value.trim(), rol: $('#t-rol').value, admin: $('#t-admin').checked});
+  if (error) return tMsg('No se pudo agregar. Intenta de nuevo.', true);
+  $('#t-form').reset();
+  tMsg(`${email} ya puede crear su cuenta en el tablero.`);
+  loadAll();
+});
+$('#t-table').addEventListener('change', async e => {
+  const el = e.target.closest('[data-t]'); if (!el) return;
+  const email = el.dataset.email;
+  if (el.dataset.t === 'rol') await sb.from('miembros').update({rol: el.value}).eq('email', email);
+  if (el.dataset.t === 'admin') await sb.from('miembros').update({admin: el.checked}).eq('email', email);
+  loadAll();
+});
+let tConfirm = null;
+$('#t-table').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-t="del"]'); if (!b) return;
+  const email = b.dataset.email;
+  if (tConfirm !== email) { tConfirm = email; b.textContent = '¿Seguro? Quitar'; return; }
+  tConfirm = null;
+  const {error} = await sb.from('miembros').delete().eq('email', email);
+  tMsg(error ? 'No se pudo quitar.' : `${email} ya no tiene acceso.`, !!error);
+  loadAll();
+});
+
+render();
+})();
+</script>
+</body>
+</html>
