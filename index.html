@@ -304,7 +304,7 @@ main{padding-block:24px 56px;display:flex;flex-direction:column;gap:28px}
       <button type="button" id="lg-m-in" aria-pressed="true">Iniciar sesión</button>
       <button type="button" id="lg-m-up" aria-pressed="false">Crear cuenta</button>
     </div>
-    <p id="lg-help">Usa el correo que el administrador dio de alta en el equipo.</p>
+    <p id="lg-help">Entra con tu correo y contraseña. Si es tu primera vez, elige Crear cuenta.</p>
     <div class="field" id="lg-nombre-f" hidden><label for="lg-nombre">Nombre</label><input id="lg-nombre" autocomplete="name" maxlength="80" placeholder="Nombre y apellido"></div>
     <div class="field"><label for="lg-email">Correo</label><input id="lg-email" type="email" autocomplete="email" placeholder="nombre@fradex.mx"></div>
     <div class="field" id="lg-pass-f"><label for="lg-pass">Contraseña</label><input id="lg-pass" type="password" autocomplete="current-password" minlength="8" placeholder="Mínimo 8 caracteres"></div>
@@ -481,7 +481,7 @@ main{padding-block:24px 56px;display:flex;flex-direction:column;gap:28px}
     <a class="back" href="#inicio">← Volver al cronograma</a>
     <h1 class="area-title">Equipo</h1>
   </div>
-  <p class="note">Solo los correos de esta lista pueden entrar. <strong>Editor</strong> agrega y modifica actividades y archivos; <strong>Consulta</strong> solo ve. Cuando agregues a alguien, pídele que entre al tablero y elija <em>Crear cuenta</em> con ese mismo correo.</p>
+  <p class="note">Cada persona que crea su cuenta aparece aquí automáticamente como <strong>Editor</strong> (agrega y modifica actividades y archivos). Puedes cambiarla a <strong>Consulta</strong> (solo ve) o quitarle el acceso. También puedes agregar un correo con anticipación para darle otro permiso desde el inicio.</p>
   <div class="team-grid">
     <div class="bscroll"><table class="ttable" id="t-table"></table></div>
     <form class="form" id="t-form" novalidate>
@@ -830,7 +830,7 @@ function render() {
   if (memberState === 'loading') { $('#na-title').textContent = 'Verificando acceso…'; $('#na-text').textContent = ''; $('#na-retry').hidden = true; return show('noauth'); }
   if (memberState !== 'ok') {
     $('#na-title').textContent = memberState === 'error' ? 'No se pudo verificar tu acceso' : 'Tu correo aún no tiene acceso';
-    $('#na-text').textContent = memberState === 'error' ? 'Revisa tu conexión e intenta de nuevo.' : `Pide al administrador del tablero que agregue ${user.email} en la sección Equipo y vuelve a intentar.`;
+    $('#na-text').textContent = memberState === 'error' ? 'Revisa tu conexión e intenta de nuevo.' : `El administrador quitó el acceso de ${user.email}. Pídele que te vuelva a agregar en la sección Equipo.`;
     $('#na-retry').hidden = false;
     return show('noauth');
   }
@@ -919,7 +919,7 @@ function setLgMode(mode) {
   $('#lg-title').textContent = mode === 'signup' ? 'Crear tu cuenta' : 'Entrar al tablero';
   $('#lg-submit').textContent = mode === 'signup' ? 'Crear cuenta' : 'Iniciar sesión';
   $('#lg-pass').autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
-  $('#lg-help').textContent = mode === 'signup' ? 'Usa el correo que el administrador agregó al equipo y elige una contraseña.' : 'Usa el correo que el administrador dio de alta en el equipo.';
+  $('#lg-help').textContent = mode === 'signup' ? 'Escribe tu nombre, tu correo y elige una contraseña. Entrarás de inmediato.' : 'Entra con tu correo y contraseña. Si es tu primera vez, elige Crear cuenta.';
   lgMsg('');
 }
 $('#lg-m-in').addEventListener('click', () => setLgMode('login'));
